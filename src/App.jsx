@@ -3,60 +3,51 @@ import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 
-// variable outside component
-const courseTitle = "Advanced Web Development";
+const list = [
+  {
+    title: "react",
+    url: "https://react.js.org/",
+    author: "Jordan",
+    num_comments: 3,
+    points: 4,
+    object_ID: 0,
+  },
+  {
+    title: "redux",
+    url: "https://redux.js.org/",
+    author: "Dan",
+    num_comments: 2,
+    points: 5,
+    object_ID: 1,
+  },
+];
 
-export default function App() {
-
-  // variable inside component
-  const studentName = "Imen";
-
-  // object
-  const student = {
-    name: "Imen",
-    age: 21,
-    track: "Business IT"
-  };
-
-  // function
-  function sayHello() {
-    return `Hello ${studentName}, welcome back!`;
-  }
-
+function App() {
   return (
     <div>
+      <h1>My Hacker stories</h1>
 
-      <h1>My React Journey Starts Now 🚀</h1>
+      <label htmlFor="search">Search:</label>
+      <input id="search" type="text" />
 
-      <p>Student Name: {studentName}</p>
+      <hr />
 
-      <p>Course: {courseTitle}</p>
-
-      <p>Welcome to {courseTitle}, {studentName}!</p>
-
-      <label htmlFor="username">Enter your username:</label>
-      <input type="text" id="username" />
-
-      <h3>Student Information</h3>
-      <p>Name: {student.name}</p>
-      <p>Age: {student.age}</p>
-      <p>Track: {student.track}</p>
-
-      <p>{sayHello()}</p>
-
-      {/*
-        Reflection:
-
-        One thing I understand well:
-        Using variables inside JSX with {}.
-
-        One thing still confusing:
-        How state works in React.
-
-        One mistake I made and fixed:
-        Returning multiple elements without a parent div.
-      */}
-
+      <ul>
+        {list.map(function (item) {
+          return (
+            <li key={item.object_ID}>
+              <span>
+                <a href={item.url}>{item.title}</a>
+              </span>
+              <span> {item.author} </span>
+              <span> {item.num_comments} </span>
+              <span> {item.points} </span>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
+
+export default App;
