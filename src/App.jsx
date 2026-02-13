@@ -3,33 +3,60 @@ import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+// variable outside component
+const courseTitle = "Advanced Web Development";
+
+export default function App() {
+
+  // variable inside component
+  const studentName = "Imen";
+
+  // object
+  const student = {
+    name: "Imen",
+    age: 21,
+    track: "Business IT"
+  };
+
+  // function
+  function sayHello() {
+    return `Hello ${studentName}, welcome back!`;
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div>
 
-export default App
+      <h1>My React Journey Starts Now 🚀</h1>
+
+      <p>Student Name: {studentName}</p>
+
+      <p>Course: {courseTitle}</p>
+
+      <p>Welcome to {courseTitle}, {studentName}!</p>
+
+      <label htmlFor="username">Enter your username:</label>
+      <input type="text" id="username" />
+
+      <h3>Student Information</h3>
+      <p>Name: {student.name}</p>
+      <p>Age: {student.age}</p>
+      <p>Track: {student.track}</p>
+
+      <p>{sayHello()}</p>
+
+      {/*
+        Reflection:
+
+        One thing I understand well:
+        Using variables inside JSX with {}.
+
+        One thing still confusing:
+        How state works in React.
+
+        One mistake I made and fixed:
+        Returning multiple elements without a parent div.
+      */}
+
+    </div>
+  );
+}
